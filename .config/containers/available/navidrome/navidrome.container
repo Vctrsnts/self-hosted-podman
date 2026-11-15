@@ -17,8 +17,8 @@ ContainerName=navidrome
 
 
 # ==== Volumes ====
-Volume=%h/.config/navidrome/music:/music:ro
-Volume=%h/.config/navidrome/data:/data:Z
+Volume=navidrome-music.volume:/music:ro,Z
+Volume=navidrome-data.volume:/data:Z
 
 # ==== Networks ====
 Network=proxy.network

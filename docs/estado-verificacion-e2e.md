@@ -46,7 +46,7 @@ desenlazado, volúmenes/binds/secretos e imágenes eliminados). Estado actual: *
 | Stack | Doc | Plan / Issue | HTTP | Notas |
 |---|---|---|---|---|
 | dozzle | `docs/dozzle.md` | PLAN-011 / #5 | 200 | secretos `dozzle_username` / `dozzle_password` |
-| navidrome | `docs/navidrome.md` | PLAN-011 / #5 | 302 | uid 1000: binds con `podman unshare chown/rm` |
+| navidrome | `docs/navidrome.md` | PLAN-011 / #5 | 302 | 2 volúmenes nombrados (`navidrome-music`, `navidrome-data`) |
 | stirling-pdf | `docs/stirling-pdf.md` | PLAN-011 / #5 | 200 | |
 | memos | `docs/memos.md` | PLAN-011 / #5 | 200 | imagen correcta `:stable` (no `latest`) |
 | ittools | `docs/ittools.md` | PLAN-012 / #6 | 200 | sin almacenamiento |
