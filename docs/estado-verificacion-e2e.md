@@ -1,6 +1,6 @@
 # Estado de verificación E2E de los stacks
 
-Última actualización: 2026-11-15.
+Última actualización: 2026-11-13.
 
 Inventario de fiabilidad del repo: distingue lo que ya se ha **probado end-to-end en producción**
 de lo que sólo existe como quadlet + doc sin validar en el host real.
@@ -23,8 +23,8 @@ sólo aparecieron al ejecutarlo de verdad.
 
 | Categoría | Nº |
 |---|---|
-| Stacks en `.config/containers/available/` | 125 |
-| Verificados E2E (probados y purgados) | 107 |
+| Stacks en `.config/containers/available/` | 126 |
+| Verificados E2E (probados y purgados) | 108 |
 | Bloqueados / hallazgos (ver sección) | 2 |
 | En producción (desplegados y corriendo) | 5 (el stack `headscale` lleva 2 contenedores) |
 | **Sin verificar E2E** | **11** |
@@ -46,6 +46,7 @@ desenlazado, volúmenes/binds/secretos e imágenes eliminados). Estado actual: *
 | Stack | Doc | Plan / Issue | HTTP | Notas |
 |---|---|---|---|---|
 | dozzle | `docs/dozzle.md` | PLAN-011 / #5 | 200 | secretos `dozzle_username` / `dozzle_password` |
+| navidrome | `docs/navidrome.md` | PLAN-011 / #5 | 302 | uid 1000: binds con `podman unshare chown/rm` |
 | stirling-pdf | `docs/stirling-pdf.md` | PLAN-011 / #5 | 200 | |
 | memos | `docs/memos.md` | PLAN-011 / #5 | 200 | imagen correcta `:stable` (no `latest`) |
 | ittools | `docs/ittools.md` | PLAN-012 / #6 | 200 | sin almacenamiento |
@@ -258,4 +259,3 @@ wger.
 - PLAN-037 (issue #32): ronda E2E lote 9 **completada** — verificados y purgados: `wordpress-wp1`, `wordpress-wp2` y `registry`. Bugs latentes corregidos: wordpress-wp1/wp2 (bind a un `wp-config.php` inexistente, volumen en `/var/www/html` en vez de `/var/www/html/wp-content`, **dos secretos distintos para el mismo password de BD**, sin `Requires=`/`After=` ni healthchecks, MariaDB sin pinnear) y registry (faltaban `config.yml` y `htpasswd`, host de Traefik placeholder `tu.${FQDN}`, `NGINX_PROXY_PASS_URL` como secreto). Dos patrones nuevos en «Bloqueados / hallazgos»: ruta del config de `registry` v3 y el 502 de `registry-ui` al recrear el registry. Certificados con el resolver de **producción** `letsencrypt` (CN reales para wp1/wp2/registry). Cifras: 127 = 100 verificados + 4 en producción + 3 bloqueados + 20 sin verificar.
 - PLAN-039 (issue #33, sub-lote **10b**): ronda **completada y archivada** (`plans/PLAN-039-ARCHIVED.md`) — verificados E2E y **purgados**: `gitea`, `open-webui`, `pinepods` y `vector`. Bugs latentes corregidos: gitea (trusted-proxy `10.89.0.0/24`, `DOMAIN`/`SSH_DOMAIN` alineados con `gitea.${FQDN}`, sin mount `/etc/timezone`, `HealthCmd`; pin `1.19` **sin bump**, diferido a follow-up), open-webui (`WEBUI_SECRET_KEY` por secreto, `Requires=`/`After=` hacia `open-webui-ollama`, `HealthCmd`), pinepods (secreto de BD unificado, `HOSTNAME` con `${FQDN}`, deps a PostgreSQL/Valkey, healthchecks, sin mount `/etc/timezone`) y vector (URI fijo del sink openobserve, sink crowdsec eliminado, mounts journal/cap muertos fuera, quoting del `ExecStartPost`). Hallazgos 11–16 documentados en el plan. El **cert LE** de gitea/pinepods se verificó con el resolver **`letsencrypt-staging`** (el de producción no se usó por el **rate limit** de Let's Encrypt, 50 certs/168 h, HTTP 429). `security.network` se **movió de `vector` a `crowdsec`**. Tras la purga, `gitea.servidorlinux.es` y `podcasts.servidorlinux.es` vuelven a devolver el catch-all de `errserve` (HTTP 404). Follow-ups: bump del pin de gitea y el sink de `vector` hacia `openobserve` (no desplegado) + ingest de CrowdSec. Cifras: 127 = 108 verificados + 5 en producción + 3 bloqueados + 11 sin verificar.
 - **2026-11-13:** eliminado el stack `mysteryshack` (quadlet + `docs/mysteryshack.md`) por decisión del usuario: su imagen `docker.io/atareao/mysteryshack:v1.0` **nunca se publicó** (404 en Docker Hub y GHCR) y no era desplegable. Es la misma limpieza que PLAN-023 hizo con `dingpdf` y `laverna`. Cifras: 126 = 108 verificados + 5 en producción + 2 bloqueados + 11 sin verificar.
-- **2026-11-15:** eliminado el stack `navidrome` (quadlet + `docs/navidrome.md`) por decisión del usuario. Se desplegó y verificó E2E (302 en `navidrome.servidorlinux.es`, 5 episodios de `/data/podcasts/audio` importados y comprobados en la BD), pero el usuario pidió desinstalarlo y borrar todo rastro; la purga de producción (unit, imagen, binds) se hizo el mismo día. Es la misma limpieza que PLAN-023 (`dingpdf`, `laverna`) y `mysteryshack`. Cifras: 125 = 107 verificados + 5 en producción + 2 bloqueados + 11 sin verificar.

@@ -142,7 +142,7 @@ podman secret rm <secreto> ...
 # 4. Datos en bind mounts de la app
 rm -rf ~/.config/<stack>
 # Si el contenedor corría con User=<uid> y los ficheros quedaron con uid mapeado
-# (p. ej. jellyfin, User=1000:1000), el rm falla con «Permission denied»: usar
+# (p. ej. navidrome, User=1000:1000), el rm falla con «Permission denied»: usar
 podman unshare rm -rf ~/.config/<stack>
 
 # 5. Imágenes (opcional)
